@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wisata Sulawesi - Jelajahi Keindahan Pulau Sulawesi</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showPage('home'); return false;">
+                <i class="fas fa-mountain"></i> Wisata Sulawesi
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" data-page="home" onclick="showPage('home'); return false;">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="destinations" onclick="showPage('destinations'); return false;">
+                            <i class="fas fa-map-marked-alt"></i> Destinasi
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="about" onclick="showPage('about'); return false;">
+                            <i class="fas fa-info-circle"></i> Tentang
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="contact" onclick="showPage('contact'); return false;">
+                            <i class="fas fa-envelope"></i> Kontak
+                        </a>
+                    </li>
+                    <li class="nav-item" id="profileNav" style="display: none;">
+                        <a class="nav-link" href="#" data-page="profile" onclick="showPage('profile'); return false;">
+                            <i class="fas fa-user"></i> Profil
+                        </a>
+                    </li>
+                    <li class="nav-item" id="loginNav">
+                        <a class="nav-link" href="#" data-page="login" onclick="showPage('login'); return false;">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </a>
+                    </li>
+                    <li class="nav-item" id="logoutNav" style="display: none;">
+                        <a class="nav-link" href="#" onclick="handleLogout(); return false;">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div id="main-content">
+        
+        <!-- Home Page -->
+        <div id="homePage" class="page active">
+            <div class="hero-section">
+                <div class="container">
+                    <h1 class="display-4 fw-bold mb-4">Selamat Datang di Wisata Sulawesi</h1>
+                    <p class="lead mb-4">Jelajahi keindahan alam dan budaya dari berbagai penjuru Pulau Sulawesi</p>
+                    <button class="btn btn-light btn-lg me-2" onclick="showPage('destinations')">
+                        Mulai Jelajah <i class="fas fa-arrow-right ms-2"></i>
+                    </button>
+                    <button class="btn btn-outline-light btn-lg" onclick="showPage('about')">
+                        Pelajari Lebih Lanjut
+                    </button>
+                </div>
+            </div>
+
+            <div class="container my-5">
+                <div class="row text-center g-4">
+                    <div class="col-md-4">
+                        <div class="card shadow-sm stat-card h-100">
+                            <div class="card-body">
+                                <i class="fas fa-map-marked-alt fa-3x text-primary mb-3"></i>
+                                <h2 class="display-4 fw-bold text-primary mb-2">6</h2>
+                                <h5 class="card-title">Wilayah</h5>
+                                <p class="card-text text-muted">Jelajahi destinasi dari 6 wilayah Sulawesi</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card shadow-sm stat-card h-100">
+                            <div class="card-body">
+                                <i class="fas fa-camera fa-3x text-success mb-3"></i>
+                                <h2 class="display-4 fw-bold text-success mb-2">30</h2>
+                                <h5 class="card-title">Destinasi</h5>
+                                <p class="card-text text-muted">Rekomendasi tempat wisata terbaik</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card shadow-sm stat-card h-100">
+                            <div class="card-body">
+                                <i class="fas fa-users fa-3x text-warning mb-3"></i>
+                                <h2 class="display-4 fw-bold text-warning mb-2">2.5M+</h2>
+                                <h5 class="card-title">Pengunjung</h5>
+                                <p class="card-text text-muted">Total pengunjung per tahun</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container my-5">
+                <div class="row">
+                    <div class="col-12 text-center mb-4">
+                        <h2 class="fw-bold">Statistik Wisata Sulawesi</h2>
+                        <p class="text-muted">Data pengunjung dan rating destinasi wisata</p>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title">Pengunjung per Wilayah</h5>
+                                <div class="chart-container">
+                                    <canvas id="visitorsChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title">Rating Destinasi</h5>
+                                <div class="chart-container">
+                                    <canvas id="ratingChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container my-5">
+                <div class="row">
+                    <div class="col-12 text-center mb-4">
+                        <h2 class="fw-bold">Wilayah Sulawesi</h2>
+                        <p class="text-muted">Pilih wilayah yang ingin Anda jelajahi</p>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card region-card" onclick="selectRegion('utara')">
+                            <div class="card-body text-center p-4">
+                                <i class="fas fa-compass fa-4x text-primary mb-3"></i>
+                                <h4 class="mb-3">Sulawesi Utara</h4>
+                                <p class="text-muted mb-3">Manado, Bunaken, Tomohon</p>
+                                <span class="badge bg-primary">5 Destinasi</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card region-card" onclick="selectRegion('tengah')">
+                            <div class="card-body text-center p-4">
+                                <i class="fas fa-compass fa-4x text-success mb-3"></i>
+                                <h4 class="mb-3">Sulawesi Tengah</h4>
+                                <p class="text-muted mb-3">Palu, Tanjung Karang, Togean</p>
+                                <span class="badge bg-success">5 Destinasi</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card region-card" onclick="selectRegion('selatan')">
+                            <div class="card-body text-center p-4">
+                                <i class="fas fa-compass fa-4x text-danger mb-3"></i>
+                                <h4 class="mb-3">Sulawesi Selatan</h4>
+                                <p class="text-muted mb-3">Makassar, Toraja, Bantaeng</p>
+                                <span class="badge bg-danger">5 Destinasi</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card region-card" onclick="selectRegion('tenggara')">
+                            <div class="card-body text-center p-4">
+                                <i class="fas fa-compass fa-4x text-warning mb-3"></i>
+                                <h4 class="mb-3">Sulawesi Tenggara</h4>
+                                <p class="text-muted mb-3">Kendari, Wakatobi, Buton</p>
+                                <span class="badge bg-warning text-dark">5 Destinasi</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card region-card" onclick="selectRegion('barat')">
+                            <div class="card-body text-center p-4">
+                                <i class="fas fa-compass fa-4x text-info mb-3"></i>
+                                <h4 class="mb-3">Sulawesi Barat</h4>
+                                <p class="text-muted mb-3">Mamuju, Pasangkayu, Polewali</p>
+                                <span class="badge bg-info">5 Destinasi</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card region-card" onclick="selectRegion('gorontalo')">
+                            <div class="card-body text-center p-4">
+                                <i class="fas fa-compass fa-4x text-secondary mb-3"></i>
+                                <h4 class="mb-3">Gorontalo</h4>
+                                <p class="text-muted mb-3">Gorontalo, Olele, Limboto</p>
+                                <span class="badge bg-secondary">5 Destinasi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Page -->
+        <div id="loginPage" class="page">
+            <div class="container my-5 py-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 col-lg-5">
+                        <div class="card shadow">
+                            <div class="card-body p-5">
+                                <div class="text-center mb-4">
+                                    <i class="fas fa-user-circle fa-4x text-primary mb-3"></i>
+                                    <h2>Login</h2>
+                                    <p class="text-muted">Masuk ke akun Anda</p>
+                                </div>
+                                
+                                <form onsubmit="return handleLogin(event)">
+                                    <div class="mb-3">
+                                        <label for="loginEmail" class="form-label">
+                                            <i class="fas fa-envelope me-2"></i>Email
+                                        </label>
+                                        <input type="email" class="form-control form-control-lg" id="loginEmail" placeholder="nama@email.com" required>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="loginPassword" class="form-label">
+                                            <i class="fas fa-lock me-2"></i>Password
+                                        </label>
+                                        <input type="password" class="form-control form-control-lg" id="loginPassword" placeholder="Masukkan password" required>
+                                    </div>
+                                    
+                                    <div class="d-grid">
+                                        <button type="submit" class="btn btn-primary btn-lg">
+                                            <i class="fas fa-sign-in-alt me-2"></i>Login
+                                        </button>
+                                    </div>
+                                </form>
+                                
+                                <hr class="my-4">
+                                
+                                <div class="alert alert-info mb-0">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    <strong>Demo Mode:</strong> Gunakan email dan password apa saja untuk login
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Destinations Page -->
+        <div id="destinationsPage" class="page">
+            <div class="container my-5">
+                <div class="row">
+                    <div class="col-12 text-center mb-4">
+                        <h2 class="fw-bold">Destinasi Wisata Sulawesi</h2>
+                        <p class="text-muted">Pilih wilayah untuk melihat destinasi wisata terbaik</p>
+                    </div>
+                </div>
+                
+                <div class="row justify-content-center mb-5">
+                    <div class="col-md-8">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <label for="regionSelect" class="form-label fw-bold">
+                                    <i class="fas fa-map-marker-alt me-2"></i>Pilih Wilayah Sulawesi
+                                </label>
+                                <select class="form-select form-select-lg" id="regionSelect" onchange="loadDestinations(this.value)">
+                                    <option value="">-- Pilih Wilayah --</option>
+                                    <option value="utara">Sulawesi Utara</option>
+                                    <option value="tengah">Sulawesi Tengah</option>
+                                    <option value="selatan">Sulawesi Selatan</option>
+                                    <option value="tenggara">Sulawesi Tenggara</option>
+                                    <option value="barat">Sulawesi Barat</option>
+                                    <option value="gorontalo">Gorontalo</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="regionChartContainer"></div>
+                <div id="destinationsList" class="row"></div>
+            </div>
+        </div>
+
+        <!-- About Page -->
+        <div id="aboutPage" class="page">
+            <div class="container my-5">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="text-center mb-5">
+                            <h2 class="fw-bold">Tentang Wisata Sulawesi</h2>
+                            <p class="lead text-muted">Platform informasi destinasi wisata terbaik di Pulau Sulawesi</p>
+                        </div>
+                        
+                        <div class="card shadow-sm mb-4">
+                            <div class="card-body p-5">
+                                <div class="row">
+                                    <div class="col-md-4 text-center mb-4 mb-md-0">
+                                        <i class="fas fa-mountain fa-5x text-primary mb-3"></i>
+                                        <h4>Misi Kami</h4>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <p class="lead">Membantu wisatawan menemukan destinasi wisata terbaik di berbagai wilayah Sulawesi dengan informasi yang lengkap dan akurat.</p>
+                                        <p>Kami berkomitmen untuk menyediakan platform yang mudah digunakan dan informatif bagi siapa saja yang ingin menjelajahi keindahan Pulau Sulawesi.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card shadow-sm mb-4">
+                            <div class="card-body p-4">
+                                <h4 class="mb-4 text-center">Distribusi Destinasi Wisata</h4>
+                                <div class="chart-container" style="height: 350px;">
+                                    <canvas id="destinationDistChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contactPage" class="page">
+            <div class="container my-5">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="text-center mb-5">
+                            <h2 class="fw-bold">Hubungi Kami</h2>
+                            <p class="lead text-muted">Kami siap membantu Anda</p>
+                        </div>
+                        
+                        <div class="row g-4 mb-5">
+                            <div class="col-md-6">
+                                <div class="card h-100 shadow-sm">
+                                    <div class="card-body text-center p-4">
+                                        <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex p-4 mb-3">
+                                            <i class="fas fa-map-marker-alt fa-2x text-primary"></i>
+                                        </div>
+                                        <h5 class="card-title">Alamat</h5>
+                                        <p class="card-text">
+                                            Jl. Wisata Sulawesi No. 123<br>
+                                            Manado, Sulawesi Utara<br>
+                                            Indonesia 95000
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="card h-100 shadow-sm">
+                                    <div class="card-body text-center p-4">
+                                        <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex p-4 mb-3">
+                                            <i class="fas fa-phone fa-2x text-success"></i>
+                                        </div>
+                                        <h5 class="card-title">Telepon</h5>
+                                        <p class="card-text">
+                                            +62 812-3456-7890<br>
+                                            +62 431-123456
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="card h-100 shadow-sm">
+                                    <div class="card-body text-center p-4">
+                                        <div class="bg-danger bg-opacity-10 rounded-circle d-inline-flex p-4 mb-3">
+                                            <i class="fas fa-envelope fa-2x text-danger"></i>
+                                        </div>
+                                        <h5 class="card-title">Email</h5>
+                                        <p class="card-text">
+                                            info@wisatasulawesi.com<br>
+                                            support@wisatasulawesi.com
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="card h-100 shadow-sm">
+                                    <div class="card-body text-center p-4">
+                                        <div class="bg-warning bg-opacity-10 rounded-circle d-inline-flex p-4 mb-3">
+                                            <i class="fas fa-clock fa-2x text-warning"></i>
+                                        </div>
+                                        <h5 class="card-title">Jam Operasional</h5>
+                                        <p class="card-text">
+                                            Senin - Jumat: 08:00 - 17:00<br>
+                                            Sabtu: 08:00 - 12:00
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card shadow-sm">
+                            <div class="card-body p-5">
+                                <h4 class="mb-4">
+                                    <i class="fas fa-paper-plane text-primary me-2"></i>Kirim Pesan
+                                </h4>
+                                
+                                <form onsubmit="return handleContactForm(event)">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Nama Lengkap</label>
+                                            <input type="text" class="form-control" required>
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <label class="form-label">Email</label>
+                                            <input type="email" class="form-control" required>
+                                        </div>
+                                        
+                                        <div class="col-12">
+                                            <label class="form-label">Subjek</label>
+                                            <input type="text" class="form-control" required>
+                                        </div>
+                                        
+                                        <div class="col-12">
+                                            <label class="form-label">Pesan</label>
+                                            <textarea class="form-control" rows="5" required></textarea>
+                                        </div>
+                                        
+                                        <div class="col-12">
+                                            <button type="submit" class="btn btn-primary btn-lg">
+                                                <i class="fas fa-paper-plane me-2"></i>Kirim Pesan
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+<div id="profilePage" class="page">
+    <div class="container my-5">
+        
+        <!-- Profile Header -->
+        <div class="row justify-content-center mb-4">
+            <div class="col-lg-10">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-3 text-center mb-3 mb-md-0">
+                                <img src="" alt="Avatar" class="profile-avatar" id="profileAvatar">
+                            </div>
+                            <div class="col-md-6">
+                                <h3 id="profileName" class="mb-2">User Demo</h3>
+                                <p class="text-muted mb-2" id="profileEmail">demo@wisatasulawesi.com</p>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-check-circle me-1"></i>Akun Aktif
+                                    </span>
+                                    <span class="badge bg-primary">
+                                        <i class="fas fa-user me-1"></i>Member
+                                    </span>
+                                    <span class="badge bg-info">
+                                        <i class="fas fa-calendar me-1"></i><span id="joinDate">16 November 2025</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-md-3 text-md-end mt-3 mt-md-0">
+                                <button class="btn btn-primary mb-2 w-100" onclick="editProfile()">
+                                    <i class="fas fa-edit me-2"></i>Edit Profil
+                                </button>
+                                <button class="btn btn-outline-secondary w-100" onclick="exportProfileData()">
+                                    <i class="fas fa-download me-2"></i>Export Data
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                
+                <!-- Profile Stats -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-3 col-6">
+                        <div class="card h-100 text-center">
+                            <div class="card-body">
+                                <i class="fas fa-heart fa-2x text-danger mb-2"></i>
+                                <h3 class="mb-0" id="favCount">0</h3>
+                                <small class="text-muted">Favorit</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="card h-100 text-center">
+                            <div class="card-body">
+                                <i class="fas fa-map-marked-alt fa-2x text-primary mb-2"></i>
+                                <h3 class="mb-0" id="visitedRegionsCount">0</h3>
+                                <small class="text-muted">Wilayah Dikunjungi</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="card h-100 text-center">
+                            <div class="card-body">
+                                <i class="fas fa-clock fa-2x text-success mb-2"></i>
+                                <h3 class="mb-0">24</h3>
+                                <small class="text-muted">Hari Aktif</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="card h-100 text-center">
+                            <div class="card-body">
+                                <i class="fas fa-star fa-2x text-warning mb-2"></i>
+                                <h3 class="mb-0">4.8</h3>
+                                <small class="text-muted">Rating Aktivitas</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs Navigation -->
+                <ul class="nav nav-tabs mb-4" id="profileTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="overview-tab" data-bs-toggle="tab" data-bs-target="#overview" type="button">
+                            <i class="fas fa-home me-2"></i>Overview
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="favorites-tab" data-bs-toggle="tab" data-bs-target="#favorites" type="button">
+                            <i class="fas fa-heart me-2"></i>Favorit
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="activity-tab" data-bs-toggle="tab" data-bs-target="#activity" type="button">
+                            <i class="fas fa-chart-line me-2"></i>Aktivitas
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="settings-tab" data-bs-toggle="tab" data-bs-target="#settings" type="button">
+                            <i class="fas fa-cog me-2"></i>Pengaturan
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- Tabs Content -->
+                <div class="tab-content" id="profileTabsContent">
+                    
+                    <!-- Overview Tab -->
+                    <div class="tab-pane fade show active" id="overview" role="tabpanel">
+                        <div class="row g-4">
+                            
+                            <!-- Profile Completion -->
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title mb-3">
+                                            <i class="fas fa-check-circle text-primary me-2"></i>
+                                            Kelengkapan Profil
+                                        </h5>
+                                        <div class="mb-2">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span>Progress</span>
+                                                <span id="profileProgressText">85%</span>
+                                            </div>
+                                            <div class="progress" style="height: 20px;">
+                                                <div class="progress-bar bg-primary" role="progressbar" 
+                                                     style="width: 85%;" id="profileProgressBar">85%</div>
+                                            </div>
+                                        </div>
+                                        <small class="text-muted">
+                                            Lengkapi profil Anda untuk mendapatkan rekomendasi yang lebih baik
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recent Activity -->
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title mb-3">
+                                            <i class="fas fa-history text-success me-2"></i>
+                                            Aktivitas Terakhir
+                                        </h5>
+                                        <div id="recentActivityPreview">
+                                            <small class="text-muted d-block mb-2">
+                                                <i class="fas fa-heart text-danger me-2"></i>
+                                                Menambahkan destinasi ke favorit
+                                            </small>
+                                            <small class="text-muted d-block mb-2">
+                                                <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                                                Mengunjungi halaman Sulawesi Utara
+                                            </small>
+                                            <small class="text-muted d-block">
+                                                <i class="fas fa-user text-info me-2"></i>
+                                                Memperbarui profil
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Activity Chart -->
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5 class="card-title mb-3">
+                                            <i class="fas fa-chart-line text-info me-2"></i>
+                                            Grafik Aktivitas Bulanan
+                                        </h5>
+                                        <div class="chart-container">
+                                            <canvas id="activityChart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Account Info -->
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5 class="card-title mb-4">
+                                            <i class="fas fa-info-circle text-primary me-2"></i>
+                                            Informasi Akun
+                                        </h5>
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <div class="border rounded p-3">
+                                                    <small class="text-muted d-block mb-1">Email</small>
+                                                    <strong id="profileEmailInfo">demo@wisatasulawesi.com</strong>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="border rounded p-3">
+                                                    <small class="text-muted d-block mb-1">Nomor Telepon</small>
+                                                    <strong id="profilePhone">-</strong>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="border rounded p-3">
+                                                    <small class="text-muted d-block mb-1">Bio</small>
+                                                    <p class="mb-0" id="profileBio">-</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Favorites Tab -->
+                    <div class="tab-pane fade" id="favorites" role="tabpanel">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <h5 class="card-title mb-0">
+                                        <i class="fas fa-heart text-danger me-2"></i>
+                                        Destinasi Favorit Saya
+                                    </h5>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="showPage('destinations')">
+                                        <i class="fas fa-plus me-2"></i>Tambah Favorit
+                                    </button>
+                                </div>
+                                <div id="favoritesList">
+                                    <!-- Favorites will be loaded here by JavaScript -->
+                                    <div class="text-center text-muted py-5">
+                                        <i class="fas fa-heart fa-3x mb-3"></i>
+                                        <p>Belum ada destinasi favorit</p>
+                                        <button class="btn btn-primary" onclick="showPage('destinations')">
+                                            Jelajahi Destinasi
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Favorites by Region Chart -->
+                        <div class="card mt-4">
+                            <div class="card-body">
+                                <h5 class="card-title mb-3">
+                                    <i class="fas fa-chart-pie text-warning me-2"></i>
+                                    Favorit per Wilayah
+                                </h5>
+                                <div class="chart-container">
+                                    <canvas id="favoritesByRegionChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity Tab -->
+                    <div class="tab-pane fade" id="activity" role="tabpanel">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title mb-4">
+                                    <i class="fas fa-history text-success me-2"></i>
+                                    Riwayat Aktivitas
+                                </h5>
+                                <div id="activityHistory">
+                                    <!-- Activity history will be loaded here by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Tab -->
+                    <div class="tab-pane fade" id="settings" role="tabpanel">
+                        <div class="row g-4">
+                            
+                            <!-- Preferences -->
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5 class="card-title mb-4">
+                                            <i class="fas fa-sliders-h text-primary me-2"></i>
+                                            Preferensi
+                                        </h5>
+                                        <div class="form-check form-switch mb-3">
+                                            <input class="form-check-input" type="checkbox" id="prefNewsletter" 
+                                                   onchange="updatePreference('newsletter', this.checked)" checked>
+                                            <label class="form-check-label" for="prefNewsletter">
+                                                <strong>Newsletter</strong>
+                                                <br><small class="text-muted">Terima email tentang destinasi wisata baru</small>
+                                            </label>
+                                        </div>
+                                        <div class="form-check form-switch mb-3">
+                                            <input class="form-check-input" type="checkbox" id="prefNotifications" 
+                                                   onchange="updatePreference('notifications', this.checked)" checked>
+                                            <label class="form-check-label" for="prefNotifications">
+                                                <strong>Notifikasi</strong>
+                                                <br><small class="text-muted">Terima notifikasi tentang aktivitas akun</small>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Security -->
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5 class="card-title mb-4">
+                                            <i class="fas fa-shield-alt text-success me-2"></i>
+                                            Keamanan
+                                        </h5>
+                                        <button class="btn btn-outline-primary mb-2 w-100 w-md-auto" 
+                                                onclick="alert('Fitur ubah password akan segera hadir!')">
+                                            <i class="fas fa-key me-2"></i>Ubah Password
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Danger Zone -->
+                            <div class="col-12">
+                                <div class="card border-danger">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-danger mb-4">
+                                            <i class="fas fa-exclamation-triangle me-2"></i>
+                                            Zona Berbahaya
+                                        </h5>
+                                        <p class="text-muted mb-3">
+                                            Tindakan di bawah ini bersifat permanen dan tidak dapat dibatalkan.
+                                        </p>
+                                        <button class="btn btn-outline-danger" onclick="deleteAccount()">
+                                            <i class="fas fa-trash me-2"></i>Hapus Akun
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="mb-3">
+                        <i class="fas fa-mountain"></i> Wisata Sulawesi
+                    </h5>
+                    <p>Platform informasi destinasi wisata terbaik di Pulau Sulawesi.</p>
+                    <div class="mt-3">
+                        <a href="#" class="me-3"><i class="fab fa-facebook fa-2x"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-instagram fa-2x"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-twitter fa-2x"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="mb-3">Link Cepat</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" onclick="showPage('home'); return false;"><i class="fas fa-chevron-right me-2"></i>Home</a></li>
+                        <li class="mb-2"><a href="#" onclick="showPage('destinations'); return false;"><i class="fas fa-chevron-right me-2"></i>Destinasi</a></li>
+                        <li class="mb-2"><a href="#" onclick="showPage('about'); return false;"><i class="fas fa-chevron-right me-2"></i>Tentang</a></li>
+                        <li class="mb-2"><a href="#" onclick="showPage('contact'); return false;"><i class="fas fa-chevron-right me-2"></i>Kontak</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="mb-3">Wilayah Sulawesi</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" onclick="selectRegion('utara'); return false;"><i class="fas fa-map-marker-alt me-2"></i>Sulawesi Utara</a></li>
+                        <li class="mb-2"><a href="#" onclick="selectRegion('tengah'); return false;"><i class="fas fa-map-marker-alt me-2"></i>Sulawesi Tengah</a></li>
+                        <li class="mb-2"><a href="#" onclick="selectRegion('selatan'); return false;"><i class="fas fa-map-marker-alt me-2"></i>Sulawesi Selatan</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="bg-white opacity-25">
+            <p class="text-center mb-0">&copy; 2025 Wisata Sulawesi. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="js/script.js"></script>
+    <script src="js/profile.js"></script>  
+</body>
+</html>
